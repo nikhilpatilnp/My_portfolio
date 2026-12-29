@@ -4,15 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Project details and architecture workflows by Nikhil Baviskar.">
-  <meta name="theme-color" content="#0b0d12">
+  <meta name="theme-color" content="#090a14">
   <title>Projects | Nikhil Baviskar</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <div class="wipe" aria-hidden="true"></div>
+  <div class="v4-scroll-progress" aria-hidden="true"><span></span></div>
+  <button class="v4-top-button" type="button" aria-label="Back to top">↑</button>
+  <div class="hang" aria-hidden="true"><i></i><svg viewBox="0 0 30 34"><g fill="none" stroke="#f7f5ef" stroke-width="1.4" stroke-linecap="round"><path d="M11 11q-8 -8 -11 -1"/><path d="M11 14q-8 -3 -11 4"/><path d="M11 17q-8 1 -11 8"/><path d="M11 20q-8 4 -11 11"/><path d="M19 11q8 -8 11 -1"/><path d="M19 14q8 -3 11 4"/><path d="M19 17q8 1 11 8"/><path d="M19 20q8 4 11 11"/></g><circle cx="15" cy="10" r="4" fill="#f7f5ef"/><ellipse cx="15" cy="19" rx="6" ry="7.5" fill="#ffd23f"/></svg></div>
   <header class="topbar">
     <a class="brand" href="index.html"><span class="brand-mark">N<span>.</span></span><span class="brand-name">NIKHIL BAVISKAR</span></a>
     <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span></button>
@@ -21,6 +24,11 @@
       <a class="nav-cta" href="index.html#contact">Let's talk <span>↗</span></a>
     </nav>
   </header>
+  <div class="v4-system-strip" aria-label="Portfolio status">
+    <span><i class="v4-live-dot"></i> SYSTEM ONLINE</span>
+    <span>LOCAL-FIRST AI</span>
+    <span>BUILD · TEST · ITERATE</span>
+  </div>
 
   <main class="projects-page section-shell">
     <section class="projects-hero">
@@ -75,7 +83,7 @@
           <div class="flow-node"><em>02</em><b>Clean &amp; chunk</b><small>Text + metadata</small></div><div class="flow-arrow">→</div>
           <div class="flow-node"><em>03</em><b>Embeddings</b><small>nomic-embed-text</small></div>
           <div class="flow-break"></div>
-          <div class="flow-node flow-index"><em>04A</em><b>FAISS index</b><small>Vector retrieval</small></div><div class="flow-node flow-index"><em>04B</em><b>BM25 index</b><small>Keyword retrieval</small></div>
+          <div class="flow-pair"><div class="flow-node flow-index"><em>04A</em><b>FAISS index</b><small>Vector retrieval</small></div><div class="flow-node flow-index"><em>04B</em><b>BM25 index</b><small>Keyword retrieval</small></div></div><div class="flow-arrow">→</div>
           <div class="flow-node"><em>05</em><b>Hybrid + RRF</b><small>Merge candidates</small></div><div class="flow-arrow">→</div>
           <div class="flow-node"><em>06</em><b>Rerank</b><small>FlashRank</small></div>
           <div class="flow-break"></div>
@@ -110,7 +118,7 @@
           <li><span>↳</span><div><b>Hybrid search</b><small>Combines ChromaDB semantic retrieval with BM25 keyword matching to improve the chance of finding the right helpdesk passage.</small></div></li>
           <li><span>↳</span><div><b>Reranking</b><small>Uses FlashRank with a compact cross-encoder model to reorder candidate passages by relevance.</small></div></li>
           <li><span>↳</span><div><b>Grounded answers &amp; OOS handling</b><small>Uses retrieved documentation as evidence and rejects questions that fall outside the available knowledge base.</small></div></li>
-          <li><span>↳</span><div><b>Evaluation</b><small>Evaluated retrieval and answer quality with RAGAS; the user-reported final faithfulness and context-precision scores were 1.0.</small></div></li>
+          <li><span>↳</span><div><b>Evaluation</b><small>Evaluated retrieval and answer quality with RAGAS; the final faithfulness and context-precision scores were 1.0.</small></div></li>
           <li><span>↳</span><div><b>Usable interfaces</b><small>Exposes /health and /ask through FastAPI and provides a Streamlit interface for asking questions.</small></div></li>
         </ul>
       </div>
